@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #121516;
+  --color-ink-2: #1a1e20;
+  --color-ink-3: #262c2e;
+  --color-line: #394143;
+  --color-plaster: #e4e3de;
+  --color-ash: #a3aaab;
+  --color-paper: #d5d9d8;
+  --color-paper-2: #c6cccb;
+  --color-graphite: #1c2122;
+  --color-slate: #465053;
+  --color-khata: #b0271b;
+  --color-khata-deep: #8c1c13;
+  --color-ember: #ff6a52;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-plaster);
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-khata);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+/* Archivo's width axis does the work a second typeface normally would. */
+@utility display {
+  font-stretch: 116%;
+  font-weight: 620;
+  letter-spacing: -0.032em;
+  line-height: 1;
+}
+@utility title {
+  font-stretch: 108%;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.16;
+}
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 88rem;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+@utility text-hero {
+  font-size: clamp(2.5rem, 1.1rem + 4.5vw, 5.5rem);
+}
+@utility text-section {
+  font-size: clamp(2.1rem, 1.2rem + 3.2vw, 4.25rem);
+}
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: text-decoration-thickness 0.2s;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(1.25rem);
+  }
+}
+@utility rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 0.9s var(--ease-out-soft) backwards;
+  }
+}
