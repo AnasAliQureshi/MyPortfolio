@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { Career } from "@/components/sections/Career";
+import { Clients } from "@/components/sections/Clients";
 import { Contact } from "@/components/sections/Contact";
 import { Expertise } from "@/components/sections/Expertise";
 import { GitHub } from "@/components/sections/GitHub";
@@ -48,6 +49,7 @@ export default function Home() {
     <>
       <JsonLd data={profilePage} />
       <Hero />
+      <Clients />
       <Work />
       <MoreWork />
       <Career />

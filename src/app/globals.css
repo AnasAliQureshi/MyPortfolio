@@ -59,10 +59,10 @@
 
 /* Archivo's width axis does the work a second typeface normally would. */
 @utility display {
-  font-stretch: 116%;
+  font-stretch: 110%;
   font-weight: 620;
-  letter-spacing: -0.032em;
-  line-height: 1;
+  letter-spacing: -0.028em;
+  line-height: 1.05;
 }
 @utility title {
   font-stretch: 108%;
@@ -73,14 +73,20 @@
 @utility shell {
   margin-inline: auto;
   width: 100%;
-  max-width: 88rem;
-  padding-inline: clamp(1.25rem, 4vw, 4rem);
+  max-width: 84rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+@utility panel {
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  background: var(--color-ink-2);
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
 }
 @utility text-hero {
-  font-size: clamp(2.5rem, 1.1rem + 4.5vw, 5.5rem);
+  font-size: clamp(2.5rem, min(4.6vw, 9svh), 4.5rem);
 }
 @utility text-section {
-  font-size: clamp(2.1rem, 1.2rem + 3.2vw, 4.25rem);
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
 }
 @utility link {
   text-decoration: underline;

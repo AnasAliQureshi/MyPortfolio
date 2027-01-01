@@ -46,9 +46,11 @@ function Model({ active, separation, onSelect }: ModelProps) {
     // The hidden layers are skipped entirely until they start to show.
     middle.current.scale.y = bottom.current.scale.y = clamp(s * 3 + 0.02, 0.02, 1);
 
-    const fit = Math.min(viewport.width / 18.8, viewport.height / 13.5);
+    const fit = Math.min(viewport.width / 18.8, viewport.height / 12.3);
     const apart = Math.min(viewport.width / 19, viewport.height / 21);
     root.current.scale.setScalar(lerp(fit, apart, s));
+    // The closed model sits low in its frame, so lift it to the optical centre.
+    root.current.position.y = lerp(viewport.height * 0.055, 0, s);
     root.current.rotation.y = damp(root.current.rotation.y, -0.62 + pointer.x * 0.1 + s * 0.14, 3, dt);
     root.current.rotation.x = damp(root.current.rotation.x, -pointer.y * 0.035, 3, dt);
 

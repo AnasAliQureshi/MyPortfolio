@@ -1,4 +1,6 @@
 import type { StaticImageData } from "next/image";
+import hospitalModel from "../../public/work/hospital-model.webp";
+import innodbForm from "../../public/work/innodb-form.webp";
 import innodbResult from "../../public/work/innodb-result.webp";
 import nextradeHome from "../../public/work/nextrade-home.webp";
 import poultryPurchases from "../../public/work/poultry-purchases.webp";
@@ -51,7 +53,7 @@ export const caseStudies: CaseStudy[] = [
     capabilities: ["Clinical, store and finance in one system", "Role-based access", "Reporting for management"],
     links: [],
     provenance:
-      "This is internal software for a humanitarian organisation, so there are no screenshots or source code to show. The plan above is a map of the modules, not a screen from the product.",
+      "This is internal software for a humanitarian organisation, so there are no screenshots or source code to show. The picture here is an illustration, not a screen from the product.",
     overview:
       "The Sindh, Hyderabad branch of the Pakistan Red Crescent Society needed its clinical, operational, store and finance departments working from the same records. The result was a complete hospital management system covering eight areas of the organisation.",
     challenge:
@@ -86,7 +88,13 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       "The system covered the organisation’s clinical, operational, store and finance departments, and supplied the records and reports used by management and hospital staff.",
-    shots: [],
+    shots: [
+      {
+        src: hospitalModel,
+        alt: "Plaster-style 3D model of a hospital joined by a red thread to a stack of red account books",
+        caption: "Illustration. This is private internal software, so its screens can’t be shown.",
+      },
+    ],
   },
   {
     slug: "superaccounts",
@@ -137,12 +145,12 @@ export const caseStudies: CaseStudy[] = [
       {
         src: saHome,
         alt: "SuperAccounts home page with the headline ‘The Accounting Platform Built for Growing Businesses’ beside a view of the product dashboard",
-        caption: "The public site, with the product dashboard on the right.",
+        caption: "The live public site at superaccounts.co.",
       },
       {
         src: saFeatures,
         alt: "SuperAccounts feature grid listing invoicing, expense tracking, financial reports, multi-branch, chart of accounts and multi-currency",
-        caption: "What the product covers.",
+        caption: "What the product covers, from the live site.",
       },
     ],
   },
@@ -222,12 +230,12 @@ export const caseStudies: CaseStudy[] = [
       {
         src: poultrySale,
         alt: "Medicine sale form with account, transport and vehicle details and a line item table with discount and commission columns",
-        caption: "Entering a sale, with transport details, discounts and commission.",
+        caption: "Entering a sale with discount and commission. Demo data.",
       },
       {
         src: poultryRoles,
         alt: "Role editor with access, create, edit and delete checkboxes for each area of the system",
-        caption: "Building a role from individual permissions.",
+        caption: "Building a role from individual permissions. Demo data.",
       },
     ],
   },
@@ -243,7 +251,7 @@ export const caseStudies: CaseStudy[] = [
     capabilities: ["Strictly read-only", "No runtime dependencies", "Command line, browser UI or single .exe"],
     links: [{ label: "View the source on GitHub", href: "https://github.com/BM-Soft/innodb-ibdata1-recovery" }],
     provenance:
-      "Checked by running it. For this site, a MySQL 5.5.9 server holding 5,000 demo rows was killed, and the tool rebuilt the table from its data file. The page map and screenshot come from that run.",
+      "Checked by running it. For this site, a MySQL 5.5.9 server holding 5,000 demo rows was killed, and the tool rebuilt the table from its data file. The page map and screenshots come from that run.",
     overview:
       "InnoDB Row Recovery opens a damaged ibdata1 file, finds a table through MySQL’s own internal catalogue, and exports every row it can decode to CSV and SQL, along with a report of exactly what it found.",
     challenge:
@@ -295,7 +303,12 @@ export const caseStudies: CaseStudy[] = [
       {
         src: innodbResult,
         alt: "InnoDB Recovery interface after a completed run, reporting 5,000 rows recovered, no gaps in the primary key and links to CSV, SQL and report files",
-        caption: "The verification run: 5,000 rows, no gaps, 46 data pages read.",
+        caption: "A finished run on demo data: 5,000 rows, no gaps, 46 data pages read.",
+      },
+      {
+        src: innodbForm,
+        alt: "InnoDB Recovery form with fields for the data file, database, table and output folder",
+        caption: "Point it at the damaged file, name the table and press Recover.",
       },
     ],
   },
@@ -309,7 +322,7 @@ export interface Product {
   body: string;
   stack?: string;
   link?: { label: string; href: string };
-  shot?: Shot;
+  shots?: Shot[];
 }
 
 /** Client systems that are live or deployed. */
@@ -319,22 +332,26 @@ export const products: Product[] = [
     kind: "SKU-based inventory management",
     body: "Inventory for a distributor of PVC automotive leather, with an admin panel for warehouse operations and stock tracked across multiple locations.",
     link: { label: "nextradeindustries.com", href: "https://nextradeindustries.com" },
-    shot: {
-      src: nextradeHome,
-      alt: "NexTrade Industries home page showing rolls of automotive leather stacked in a warehouse",
-      caption: "The public storefront.",
-    },
+    shots: [
+      {
+        src: nextradeHome,
+        alt: "NexTrade Industries home page showing rolls of automotive leather stacked in a warehouse",
+        caption: "The public storefront.",
+      },
+    ],
   },
   {
     name: "TRZ Cooling Tea",
     kind: "Inventory and sales",
     body: "SKU-level tracking, central warehouse management, order processing and sales reporting for an international client.",
     link: { label: "trzcoolingtea.com", href: "https://trzcoolingtea.com" },
-    shot: {
-      src: trzLogin,
-      alt: "Sign-in screen of the TRZ Cooling Tea system",
-      caption: "A private system, so the sign-in screen is as far as visitors get.",
-    },
+    shots: [
+      {
+        src: trzLogin,
+        alt: "Sign-in screen of the TRZ Cooling Tea system",
+        caption: "A private system, so the sign-in screen is as far as visitors get.",
+      },
+    ],
   },
 ];
 

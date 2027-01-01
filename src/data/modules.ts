@@ -47,18 +47,9 @@ export const modules: BusinessModule[] = [
   },
 ];
 
-/** What the model reveals when it separates into its three layers. */
+/** What the model reveals when it separates into its three layers, top to bottom. */
 export const layers = [
-  {
-    title: "What people use",
-    body: "Screens shaped around how a storekeeper, a cashier or a ward clerk already works.",
-  },
-  {
-    title: "What enforces the rules",
-    body: "Permissions, validation and business logic, so nobody can sell stock that isn’t there.",
-  },
-  {
-    title: "What must never be wrong",
-    body: "Relational data and double-entry records that still balance years later.",
-  },
+  { title: "What people use", short: "the screens people use every day." },
+  { title: "What enforces the rules", short: "the rules, so nobody sells stock that isn’t there." },
+  { title: "What must never be wrong", short: "the records, which must always balance." },
 ] as const;

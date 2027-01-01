@@ -30,19 +30,19 @@ Copy `.env.example` to `.env.local`. Everything is optional for local work.
 | --- | --- |
 | `src/data` | All content: profile, projects, career, expertise, process. Edit text here, not in components. |
 | `src/components/hero` | The hero and its 3D model (`scene/`). |
-| `src/components/work` | Project visuals and the shared project layout. |
+| `src/components/work` | Project rows, the screenshot viewer and case-study diagrams. |
 | `src/components/sections` | The other home page sections. |
 | `src/app/work/[slug]` | Case-study pages, generated from `src/data/projects.ts`. |
 | `src/app/actions/contact.ts` | Contact form: validation, spam checks and delivery. |
 
 To add a case study, add an entry to `caseStudies`. Its page, social card and sitemap entry follow automatically.
-Give it a place on the home page in `src/components/sections/Work.tsx`.
+Use 16:10 images at 1920 × 1200 in `public/work`, so nothing is cropped.
 
 ## The 3D model
 
-The page starts with a still image (`public/hero-model.webp`) and switches to WebGL when the browser is idle.
-It stays with the image when visitors prefer reduced motion or save data, on low-powered devices, when WebGL
-would run in software, or if the frame rate drops. If you change the model, export a new still image as well.
+The page starts with still images (`public/hero-model.webp` and `hero-model-layers.webp`) and switches to WebGL when the browser is idle.
+It stays with the images when visitors prefer reduced motion or save data, on low-powered devices, when WebGL
+would run in software, or if the frame rate drops. If you change the model, export new stills as well.
 
 ## Accuracy
 

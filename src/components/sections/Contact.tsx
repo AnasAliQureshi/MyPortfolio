@@ -4,8 +4,8 @@ import { ContactForm } from "./ContactForm";
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-khata py-24 text-white md:py-32">
-      <div className="shell grid gap-x-20 gap-y-14 lg:grid-cols-2">
+    <section id="contact" aria-labelledby="contact-title" className="shell pb-20 md:pb-28">
+      <div className="relative grid gap-x-16 gap-y-12 overflow-hidden rounded-lg bg-khata p-6 text-white sm:p-10 lg:grid-cols-2 lg:p-16">
         <div>
           <h2 id="contact-title" className="display text-section">
             Tell me what your business can’t see yet.
